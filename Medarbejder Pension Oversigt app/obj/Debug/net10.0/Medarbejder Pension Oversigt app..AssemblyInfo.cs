@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Medarbejder Pension Oversigt app.")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8e190c35de688e56f9df78c7ff31196a4ce2d36e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07c34e022413ecdc4411d2c4355f1cefc428f54f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Medarbejder Pension Oversigt app.")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Medarbejder Pension Oversigt app.")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

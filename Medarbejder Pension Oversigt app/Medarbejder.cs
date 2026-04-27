@@ -9,6 +9,20 @@ public class Medarbejder : IComparable<Medarbejder>, IEquatable<Medarbejder>
     public Koen Koen { get; set; }
     public Afdeling Afdeling { get; set; }
 
+    // Derived data (krav fra opgaven)
+    public int Alder
+    {
+        get
+        {
+            int age = DateTime.Now.Year - Foedselsdato.Year;
+            if (DateTime.Now.DayOfYear < Foedselsdato.DayOfYear)
+                age--;
+            return age;
+        }
+    }
+
+    public string FuldtNavn => $"{ForNavn} {EfterNavn}";
+
     public Medarbejder(string forNavn, string efterNavn, DateTime foedselsdato, Koen koen, Afdeling afdeling)
     {
         ForNavn = forNavn;
@@ -17,16 +31,6 @@ public class Medarbejder : IComparable<Medarbejder>, IEquatable<Medarbejder>
         Koen = koen;
         Afdeling = afdeling;
     }
-
-    public int Alder()
-    {
-        int alder = DateTime.Now.Year - Foedselsdato.Year;
-        if (DateTime.Now.DayOfYear < Foedselsdato.DayOfYear)
-            alder--;
-        return alder;
-    }
-
-    public string FuldtNavn => $"{ForNavn} {EfterNavn}";
 
     public int CompareTo(Medarbejder other)
     {
@@ -38,8 +42,8 @@ public class Medarbejder : IComparable<Medarbejder>, IEquatable<Medarbejder>
     {
         if (other == null) return false;
 
-        return string.Equals(ForNavn, other.ForNavn, StringComparison.OrdinalIgnoreCase) &&
-               string.Equals(EfterNavn, other.EfterNavn, StringComparison.OrdinalIgnoreCase) &&
+        return ForNavn == other.ForNavn &&
+               EfterNavn == other.EfterNavn &&
                Foedselsdato == other.Foedselsdato;
     }
 }

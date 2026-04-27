@@ -10,25 +10,15 @@ public class MedarbejderService
     {
         return liste
             .Where(m => m.Koen == koen)
-            .Select(m => new MedarbejderRecord(m.FuldtNavn, m.Alder()))
+            .Select(m => new MedarbejderRecord(m.FuldtNavn, m.Alder))
             .ToList();
     }
 
     public List<MedarbejderRecord> FiltrerPension(List<Medarbejder> liste)
     {
         return liste
-            .Where(m => m.Alder() >= PENSIONS_ALDER - 5)
-            .Select(m => new MedarbejderRecord(m.FuldtNavn, m.Alder()))
+            .Where(m => m.Alder >= PENSIONS_ALDER - 5)
+            .Select(m => new MedarbejderRecord(m.FuldtNavn, m.Alder))
             .ToList();
-    }
-
-    public double GetPensionBonus(Medarbejder m, double[,] loenData)
-    {
-        int afdelingIndex = (int)m.Afdeling;
-
-        if (m.Koen == Koen.Mand)
-            return loenData[afdelingIndex, 2];
-
-        return loenData[afdelingIndex, 3];
     }
 }

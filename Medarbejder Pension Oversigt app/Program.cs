@@ -2,22 +2,41 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 
-var medarbejdere = new List<Medarbejder>()
+var medarbejdere = new List<Medarbejder>
 {
-    new Medarbejder("Jens", "Hansen", new DateTime(1960, 5, 1), Koen.Mand, Afdeling.SoftwareDevelopment),
-    new Medarbejder("Anna", "Jensen", new DateTime(1970, 3, 12), Koen.Kvinde, Afdeling.Administration),
-    new Medarbejder("Peter", "Larsen", new DateTime(1965, 8, 20), Koen.Mand, Afdeling.ServiceAndSupport)
+    // Software Development
+    new Medarbejder("Anna", "Jensen", new DateTime(1960, 5, 12), Koen.Kvinde, Afdeling.SoftwareDevelopment),
+    new Medarbejder("Lars", "Kristensen", new DateTime(1962, 4, 10), Koen.Mand, Afdeling.SoftwareDevelopment),
+    new Medarbejder("Mette", "Hansen", new DateTime(1988, 9, 21), Koen.Kvinde, Afdeling.SoftwareDevelopment),
+
+    // Administration
+    new Medarbejder("Peter", "Madsen", new DateTime(1958, 9, 15), Koen.Mand, Afdeling.Administration),
+    new Medarbejder("Sara", "Nielsen", new DateTime(1975, 3, 5), Koen.Kvinde, Afdeling.Administration),
+    new Medarbejder("Bo", "Poulsen", new DateTime(1966, 12, 30), Koen.Mand, Afdeling.Administration),
+
+    // Service & Support
+    new Medarbejder("Ole", "Sørensen", new DateTime(1970, 1, 25), Koen.Mand, Afdeling.ServiceAndSupport),
+    new Medarbejder("Ida", "Pedersen", new DateTime(1995, 2, 14), Koen.Kvinde, Afdeling.ServiceAndSupport),
+    new Medarbejder("Emil", "Andersen", new DateTime(1990, 6, 5), Koen.Mand, Afdeling.ServiceAndSupport)
 };
 
-var service = new MedarbejderService();
-
-double[,] loenData =
+// 3D ARRAY: [Afdeling, Koen, Loentype]
+// 0 = salary, 1 = bonus
+double[,,] loenData =
 {
-    { 40000, 42000, 84000, 50000 },
-    { 30000, 32000, 64000, 37500 },
-    { 28000, 30000, 60000, 35000 }
+    {
+        { 40000, 50000 },
+        { 42000, 84000 }
+    },
+    {
+        { 30000, 37500 },
+        { 32000, 64000 }
+    },
+    {
+        { 28000, 35000 },
+        { 30000, 60000 }
+    }
 };
 
 bool running = true;
@@ -31,53 +50,51 @@ while (running)
     Console.WriteLine("3. Vis mænd");
     Console.WriteLine("4. Vis pension (<= 5 år)");
     Console.WriteLine("5. Registrer ny medarbejder");
-    Console.WriteLine("6. Vis jagged array demo");
+    Console.WriteLine("6. Opdater løn matrix");
     Console.WriteLine("7. Afslut");
 
-    Console.Write("Vælg: ");
+    Console.Write("\nVælg: ");
     string choice = Console.ReadLine();
 
     switch (choice)
     {
         case "1":
             foreach (var m in medarbejdere)
-                PrintMedarbejder(m);
+                Print(m, loenData);
             break;
 
         case "2":
-            PrintListe(service.FiltrerKoen(medarbejdere, Koen.Kvinde));
+            PrintList(medarbejdere.Where(m => m.Koen == Koen.Kvinde).ToList(), loenData);
             break;
 
         case "3":
-            PrintListe(service.FiltrerKoen(medarbejdere, Koen.Mand));
+            PrintList(medarbejdere.Where(m => m.Koen == Koen.Mand).ToList(), loenData);
             break;
 
         case "4":
-            var pensionListe = service.FiltrerPension(medarbejdere);
+            var pension = medarbejdere.Where(m => m.Alder >= 62).ToList();
 
-            foreach (var r in pensionListe)
+            foreach (var m in pension)
             {
-                var original = medarbejdere.First(m => m.FuldtNavn == r.FuldtNavn);
-                double bonus = service.GetPensionBonus(original, loenData);
+                int afd = (int)m.Afdeling;
+                int koen = (int)m.Koen;
 
-                Console.WriteLine($"{r.FuldtNavn} - Alder: {r.Alder} - Bonus: {bonus}");
+                double bonus = loenData[afd, koen, 1];
+
+                Console.WriteLine($"{m.FuldtNavn} - Alder: {m.Alder} - Bonus: {bonus}");
             }
             break;
 
         case "5":
-            OpretMedarbejder(medarbejdere);
+            CreateEmployee(medarbejdere);
             break;
 
         case "6":
-            JaggedArrayDemo();
+            UpdateSalaryMatrix(loenData);
             break;
 
         case "7":
             running = false;
-            break;
-
-        default:
-            Console.WriteLine("Ugyldigt valg");
             break;
     }
 
@@ -85,18 +102,25 @@ while (running)
     Console.ReadKey();
 }
 
-static void PrintListe(List<MedarbejderRecord> liste)
+// ---------------- METHODS ----------------
+
+static void Print(Medarbejder m, double[,,] loenData)
 {
-    foreach (var m in liste)
-        Console.WriteLine($"{m.FuldtNavn} - Alder: {m.Alder}");
+    int afd = (int)m.Afdeling;
+    int koen = (int)m.Koen;
+
+    double bonus = loenData[afd, koen, 1];
+
+    Console.WriteLine($"{m.FuldtNavn} | {m.Alder} år | {m.Koen} | {m.Afdeling} | Bonus: {bonus}");
 }
 
-static void PrintMedarbejder(Medarbejder m)
+static void PrintList(List<Medarbejder> list, double[,,] loenData)
 {
-    Console.WriteLine($"{m.FuldtNavn} - {FormatEnum(m.Koen)} - {FormatEnum(m.Afdeling)} - Alder: {m.Alder()}");
+    foreach (var m in list)
+        Print(m, loenData);
 }
 
-static void OpretMedarbejder(List<Medarbejder> liste)
+static void CreateEmployee(List<Medarbejder> list)
 {
     Console.Write("Fornavn: ");
     string fn = Console.ReadLine();
@@ -107,40 +131,41 @@ static void OpretMedarbejder(List<Medarbejder> liste)
     Console.Write("Fødselsdato (yyyy-mm-dd): ");
     DateTime fd = DateTime.Parse(Console.ReadLine());
 
-    Console.WriteLine("Vælg køn:");
+    Console.WriteLine("Køn:");
     foreach (var v in Enum.GetValues(typeof(Koen)))
-        Console.WriteLine($"{(int)v} - {FormatEnum((Enum)v)}");
-
+        Console.WriteLine($"{(int)v} - {v}");
     Koen koen = (Koen)int.Parse(Console.ReadLine());
 
-    Console.WriteLine("Vælg afdeling:");
+    Console.WriteLine("Afdeling:");
     foreach (var v in Enum.GetValues(typeof(Afdeling)))
-        Console.WriteLine($"{(int)v} - {FormatEnum((Enum)v)}");
-
+        Console.WriteLine($"{(int)v} - {v}");
     Afdeling afd = (Afdeling)int.Parse(Console.ReadLine());
 
-    liste.Add(new Medarbejder(fn, en, fd, koen, afd));
+    list.Add(new Medarbejder(fn, en, fd, koen, afd));
 }
 
-static void JaggedArrayDemo()
+static void UpdateSalaryMatrix(double[,,] data)
 {
-    string[][] teams =
-    {
-        new string[] { "Dev1", "Dev2" },
-        new string[] { "Admin1" },
-        new string[] { "Support1", "Support2" }
-    };
+    Console.WriteLine("Vælg afdeling:");
+    foreach (var v in Enum.GetValues(typeof(Afdeling)))
+        Console.WriteLine($"{(int)v} - {v}");
+    int afd = int.Parse(Console.ReadLine());
 
-    for (int i = 0; i < teams.Length; i++)
-    {
-        for (int j = 0; j < teams[i].Length; j++)
-        {
-            Console.WriteLine(teams[i][j]);
-        }
-    }
-}
+    Console.WriteLine("Vælg køn:");
+    foreach (var v in Enum.GetValues(typeof(Koen)))
+        Console.WriteLine($"{(int)v} - {v}");
+    int koen = int.Parse(Console.ReadLine());
 
-static string FormatEnum(Enum value)
-{
-    return Regex.Replace(value.ToString(), "(\\B[A-Z])", " $1");
+    Console.Write("Ny gennemsnitsløn: ");
+    double salary = double.Parse(Console.ReadLine());
+
+    data[afd, koen, 0] = salary;
+
+    // auto bonus update
+    if (koen == 0)
+        data[afd, koen, 1] = salary * 1.25;
+    else
+        data[afd, koen, 1] = salary * 2;
+
+    Console.WriteLine("Løn opdateret!");
 }

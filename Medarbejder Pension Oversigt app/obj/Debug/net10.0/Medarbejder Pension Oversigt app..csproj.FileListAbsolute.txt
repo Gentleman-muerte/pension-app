@@ -12,3 +12,4 @@ C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pensi
 C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..pdb
 C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..genruntimeconfig.cache
 C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\ref\Medarbejder Pension Oversigt app..dll
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..sourcelink.json
