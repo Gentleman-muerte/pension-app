@@ -1,99 +1,146 @@
-﻿using System;
+﻿using Medarbejder_Pension_Oversigt_app_;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 
-
-        List<Medarbejder> medarbejdere = new List<Medarbejder>();
-
-        // 10 medarbejdere
-        medarbejdere.Add(new Medarbejder { ForNavn = "Anna", EfterNavn = "Jensen", Foedselsdato = new DateTime(1960, 1, 1), Koen = Medarbejder_Pension_Oversigt_app_.Koen.F });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Mette", EfterNavn = "Hansen", Foedselsdato = new DateTime(1990, 5, 5), Koen = Medarbejder_Pension_Oversigt_app_.Koen.F });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Lise", EfterNavn = "Olsen", Foedselsdato = new DateTime(1985, 3, 3), Koen = Medarbejder_Pension_Oversigt_app_.Koen.F });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Sara", EfterNavn = "Nielsen", Foedselsdato = new DateTime(1962, 7, 7), Koen = Medarbejder_Pension_Oversigt_app_.Koen.F });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Emma", EfterNavn = "Pedersen", Foedselsdato = new DateTime(2000, 8, 8), Koen = Medarbejder_Pension_Oversigt_app_.Koen.F });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Ida", EfterNavn = "Larsen", Foedselsdato = new DateTime(1995, 2, 2), Koen = Medarbejder_Pension_Oversigt_app_.Koen.F });
-
-        medarbejdere.Add(new Medarbejder { ForNavn = "Peter", EfterNavn = "Madsen", Foedselsdato = new DateTime(1980, 4, 4), Koen = Medarbejder_Pension_Oversigt_app_.Koen.M });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Lars", EfterNavn = "Kristensen", Foedselsdato = new DateTime(1970, 6, 6), Koen = Medarbejder_Pension_Oversigt_app_.Koen.M });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Ole", EfterNavn = "Sørensen", Foedselsdato = new DateTime(1961, 9, 9), Koen = Medarbejder_Pension_Oversigt_app_.Koen.M });
-        medarbejdere.Add(new Medarbejder { ForNavn = "Bo", EfterNavn = "Poulsen", Foedselsdato = new DateTime(1999, 10, 10), Koen = Medarbejder_Pension_Oversigt_app_.Koen.M });
-
-        // Sorter efter efternavn
-        medarbejdere.Sort();
-
-        Console.WriteLine("Alle medarbejdere:");
-        foreach (var m in medarbejdere)
-        {
-            Console.WriteLine($"{m.ForNavn} {m.EfterNavn}, {m.Alder()} år");
-        }
-
-        MedarbejderService service = new MedarbejderService();
-
-        Console.WriteLine("\nKvinder:");
-        foreach (var m in service.FiltrerKoen(medarbejdere, Medarbejder_Pension_Oversigt_app_.Koen.F))
-        {
-            Console.WriteLine($"{m.ForNavn} {m.EfterNavn}, {m.Alder}");
-        }
-
-        Console.WriteLine("\nMænd:");
-        foreach (var m in service.FiltrerKoen(medarbejdere, Medarbejder_Pension_Oversigt_app_.Koen.M))
-        {
-            Console.WriteLine($"{m.ForNavn} {m.EfterNavn}, {m.Alder}");
-        }
-
-        Console.WriteLine("\nTæt på pension:");
-        foreach (var m in service.FiltrerPension(medarbejdere))
-        {
-            Console.WriteLine($"{m.ForNavn} {m.EfterNavn}, {m.Alder}");
-        }
-
-        // Input
-        Console.WriteLine("\nOpret ny medarbejder:");
-
-        Console.Write("Fornavn: ");
-        string fn = Console.ReadLine();
-
-        Console.Write("Efternavn: ");
-        string en = Console.ReadLine();
-
-        Console.Write("Fødselsdato (yyyy-mm-dd): ");
-        DateTime fd = DateTime.Parse(Console.ReadLine());
-
-        Console.Write("Køn (M/F): ");
-Medarbejder_Pension_Oversigt_app_.Koen k = (Medarbejder_Pension_Oversigt_app_.Koen)Enum.Parse(typeof(Medarbejder_Pension_Oversigt_app_.Koen), Console.ReadLine().ToUpper());
-
-        Medarbejder ny = new Medarbejder
-        {
-            ForNavn = fn,
-            EfterNavn = en,
-            Foedselsdato = fd,
-            Koen = k
-        };
-
-        bool findes = false;
-
-        foreach (var m in medarbejdere)
-        {
-            if (m.Equals(ny))
-            {
-                findes = true;
-                break;
-            }
-        }
-
-        if (findes)
-        {
-            Console.WriteLine("Medarbejder findes allerede!");
-        }
-        else
-        {
-            medarbejdere.Add(ny);
-            Console.WriteLine("Medarbejder tilføjet!");
-        }
-
-        Console.WriteLine("\nOpdateret liste:");
-        medarbejdere.Sort();
-
-foreach (var m in medarbejdere)
+var medarbejdere = new List<Medarbejder>()
 {
-    Console.WriteLine($"{m.ForNavn} {m.EfterNavn}, {m.Alder()} år");
+    new Medarbejder("Jens", "Hansen", new DateTime(1960, 5, 1), Koen.Mand, Afdeling.SoftwareDevelopment),
+    new Medarbejder("Anna", "Jensen", new DateTime(1970, 3, 12), Koen.Kvinde, Afdeling.Administration),
+    new Medarbejder("Peter", "Larsen", new DateTime(1965, 8, 20), Koen.Mand, Afdeling.ServiceAndSupport)
+};
+
+var service = new MedarbejderService();
+
+double[,] loenData =
+{
+    { 40000, 42000, 84000, 50000 },
+    { 30000, 32000, 64000, 37500 },
+    { 28000, 30000, 60000, 35000 }
+};
+
+bool running = true;
+
+while (running)
+{
+    Console.Clear();
+
+    Console.WriteLine("1. Vis alle medarbejdere");
+    Console.WriteLine("2. Vis kvinder");
+    Console.WriteLine("3. Vis mænd");
+    Console.WriteLine("4. Vis pension (<= 5 år)");
+    Console.WriteLine("5. Registrer ny medarbejder");
+    Console.WriteLine("6. Vis jagged array demo");
+    Console.WriteLine("7. Afslut");
+
+    Console.Write("Vælg: ");
+    string choice = Console.ReadLine();
+
+    switch (choice)
+    {
+        case "1":
+            foreach (var m in medarbejdere)
+                PrintMedarbejder(m);
+            break;
+
+        case "2":
+            PrintListe(service.FiltrerKoen(medarbejdere, Koen.Kvinde));
+            break;
+
+        case "3":
+            PrintListe(service.FiltrerKoen(medarbejdere, Koen.Mand));
+            break;
+
+        case "4":
+            var pensionListe = service.FiltrerPension(medarbejdere);
+
+            foreach (var r in pensionListe)
+            {
+                var original = medarbejdere.First(m => m.FuldtNavn == r.FuldtNavn);
+                double bonus = service.GetPensionBonus(original, loenData);
+
+                Console.WriteLine($"{r.FuldtNavn} - Alder: {r.Alder} - Bonus: {bonus}");
+            }
+            break;
+
+        case "5":
+            OpretMedarbejder(medarbejdere);
+            break;
+
+        case "6":
+            JaggedArrayDemo();
+            break;
+
+        case "7":
+            running = false;
+            break;
+
+        default:
+            Console.WriteLine("Ugyldigt valg");
+            break;
+    }
+
+    Console.WriteLine("\nTryk en tast...");
+    Console.ReadKey();
+}
+
+static void PrintListe(List<MedarbejderRecord> liste)
+{
+    foreach (var m in liste)
+        Console.WriteLine($"{m.FuldtNavn} - Alder: {m.Alder}");
+}
+
+static void PrintMedarbejder(Medarbejder m)
+{
+    Console.WriteLine($"{m.FuldtNavn} - {FormatEnum(m.Koen)} - {FormatEnum(m.Afdeling)} - Alder: {m.Alder()}");
+}
+
+static void OpretMedarbejder(List<Medarbejder> liste)
+{
+    Console.Write("Fornavn: ");
+    string fn = Console.ReadLine();
+
+    Console.Write("Efternavn: ");
+    string en = Console.ReadLine();
+
+    Console.Write("Fødselsdato (yyyy-mm-dd): ");
+    DateTime fd = DateTime.Parse(Console.ReadLine());
+
+    Console.WriteLine("Vælg køn:");
+    foreach (var v in Enum.GetValues(typeof(Koen)))
+        Console.WriteLine($"{(int)v} - {FormatEnum((Enum)v)}");
+
+    Koen koen = (Koen)int.Parse(Console.ReadLine());
+
+    Console.WriteLine("Vælg afdeling:");
+    foreach (var v in Enum.GetValues(typeof(Afdeling)))
+        Console.WriteLine($"{(int)v} - {FormatEnum((Enum)v)}");
+
+    Afdeling afd = (Afdeling)int.Parse(Console.ReadLine());
+
+    liste.Add(new Medarbejder(fn, en, fd, koen, afd));
+}
+
+static void JaggedArrayDemo()
+{
+    string[][] teams =
+    {
+        new string[] { "Dev1", "Dev2" },
+        new string[] { "Admin1" },
+        new string[] { "Support1", "Support2" }
+    };
+
+    for (int i = 0; i < teams.Length; i++)
+    {
+        for (int j = 0; j < teams[i].Length; j++)
+        {
+            Console.WriteLine(teams[i][j]);
+        }
+    }
+}
+
+static string FormatEnum(Enum value)
+{
+    return Regex.Replace(value.ToString(), "(\\B[A-Z])", " $1");
 }

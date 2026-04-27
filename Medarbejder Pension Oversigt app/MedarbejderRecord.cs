@@ -1,8 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Medarbejder_Pension_Oversigt_app_
+﻿public class MedarbejderRecord
 {
-    public record MedarbejderRecord(string ForNavn, string EfterNavn, int Alder);
+    public string FuldtNavn { get; set; }
+    public int Alder { get; set; }
+
+    public MedarbejderRecord(string navn, int alder)
+    {
+        FuldtNavn = navn;
+        Alder = alder;
+    }
 }
