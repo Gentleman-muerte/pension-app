@@ -1,0 +1,14 @@
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\bin\Debug\net10.0\Medarbejder Pension Oversigt app..exe
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\bin\Debug\net10.0\Medarbejder Pension Oversigt app..deps.json
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\bin\Debug\net10.0\Medarbejder Pension Oversigt app..runtimeconfig.json
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\bin\Debug\net10.0\Medarbejder Pension Oversigt app..dll
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\bin\Debug\net10.0\Medarbejder Pension Oversigt app..pdb
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..AssemblyInfoInputs.cache
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..AssemblyInfo.cs
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..csproj.CoreCompileInputs.cache
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..dll
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\refint\Medarbejder Pension Oversigt app..dll
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..pdb
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\Medarbejder Pension Oversigt app..genruntimeconfig.cache
+C:\Users\Mathias\source\repos\Medarbejder Pension Oversigt app\Medarbejder Pension Oversigt app\obj\Debug\net10.0\ref\Medarbejder Pension Oversigt app..dll

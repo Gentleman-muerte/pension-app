@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Medarbejder Pension Oversigt app./1.0.0": {
+        "runtime": {
+          "Medarbejder Pension Oversigt app..dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Medarbejder Pension Oversigt app./1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
